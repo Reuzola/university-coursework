@@ -2,3 +2,5 @@
 //!
 //! - Part A: matrix multiplication (brute force, naive divide & conquer, Strassen)
 //! - Part B: large-integer multiplication (grade-school, Karatsuba)
+
+pub mod rng;
