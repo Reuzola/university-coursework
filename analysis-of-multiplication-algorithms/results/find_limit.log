@@ -1,0 +1,150 @@
+Part A: largest n x n matrices multiplied within 2 s
+  Brute Force
+    size       16:    1.361 us  ok
+    size       32:    8.036 us  ok
+    size       64:   58.908 us  ok
+    size      128:  530.014 us  ok
+    size      256:    4.453 ms  ok
+    size      512:   34.903 ms  ok
+    size     1024:  295.563 ms  ok
+    size     2048:     2.564 s  over
+    size     1536:     1.054 s  ok
+    size     1792:     1.604 s  ok
+    size     1920:     2.222 s  over
+    size     1856:     2.193 s  over
+    size     1824:     2.016 s  over
+    size     1808:     1.912 s  ok
+  => Brute Force: largest size 1808 (1.912 s)
+
+  Divide & Conquer (pure)
+    size       16:  205.380 us  ok
+    size       32:    1.649 ms  ok
+    size       64:   13.187 ms  ok
+    size      128:  107.220 ms  ok
+    size      256:  789.815 ms  ok
+    size      512:     5.996 s  over
+    size      384:     6.029 s  over
+    size      320:     5.909 s  over
+    size      288:     6.033 s  over
+    size      272:     6.050 s  over
+    size      264:     6.073 s  over
+    size      260:     6.081 s  over
+    size      258:     6.012 s  over
+  => Divide & Conquer (pure): largest size 256 (789.815 ms)
+
+  Strassen (pure)
+    size       16:  179.612 us  ok
+    size       32:    1.263 ms  ok
+    size       64:    8.845 ms  ok
+    size      128:   61.994 ms  ok
+    size      256:  428.635 ms  ok
+    size      512:     2.996 s  over
+    size      384:     3.125 s  over
+    size      320:     3.121 s  over
+    size      288:     3.067 s  over
+    size      272:     3.023 s  over
+    size      264:     3.014 s  over
+    size      260:     3.026 s  over
+    size      258:     3.059 s  over
+  => Strassen (pure): largest size 256 (428.635 ms)
+
+  Divide & Conquer (cutoff 64)
+    size       16:    1.335 us  ok
+    size       32:    7.925 us  ok
+    size       64:   58.050 us  ok
+    size      128:  479.295 us  ok
+    size      256:    3.908 ms  ok
+    size      512:   31.518 ms  ok
+    size     1024:  261.511 ms  ok
+    size     2048:     2.185 s  over
+    size     1536:  909.097 ms  ok
+    size     1792:     1.392 s  ok
+    size     1920:     1.702 s  ok
+    size     1984:     1.970 s  ok
+    size     2016:     2.051 s  over
+    size     2000:     2.085 s  over
+  => Divide & Conquer (cutoff 64): largest size 1984 (1.970 s)
+
+  Strassen (cutoff 64)
+    size       16:    1.333 us  ok
+    size       32:    7.932 us  ok
+    size       64:   58.053 us  ok
+    size      128:  435.247 us  ok
+    size      256:    3.180 ms  ok
+    size      512:   23.004 ms  ok
+    size     1024:  164.992 ms  ok
+    size     2048:     1.260 s  ok
+    size     4096:     9.368 s  over
+    size     3072:     3.823 s  over
+    size     2560:     2.336 s  over
+    size     2304:     1.896 s  ok
+    size     2432:     2.244 s  over
+    size     2368:     1.984 s  ok
+    size     2400:     2.170 s  over
+    size     2384:     2.200 s  over
+  => Strassen (cutoff 64): largest size 2368 (1.984 s)
+
+results written to results/limits_matrix.csv
+Part B: largest digit count multiplied within 1 s
+  Grade-School
+    size      100:   22.079 us  ok
+    size      200:   93.524 us  ok
+    size      400:  385.145 us  ok
+    size      800:    1.563 ms  ok
+    size     1600:    6.297 ms  ok
+    size     3200:   25.385 ms  ok
+    size     6400:  102.319 ms  ok
+    size    12800:  405.458 ms  ok
+    size    25600:     1.623 s  over
+    size    19200:  944.537 ms  ok
+    size    22400:     1.337 s  over
+    size    20800:     1.203 s  over
+    size    20000:     1.027 s  over
+    size    19600:  961.129 ms  ok
+    size    19800:  970.974 ms  ok
+    size    19900:  980.462 ms  ok
+  => Grade-School: largest size 19900 (980.462 ms)
+
+  Karatsuba (pure)
+    size      100:  126.677 us  ok
+    size      200:  397.662 us  ok
+    size      400:    1.202 ms  ok
+    size      800:    3.617 ms  ok
+    size     1600:   10.981 ms  ok
+    size     3200:   33.075 ms  ok
+    size     6400:   99.127 ms  ok
+    size    12800:  298.065 ms  ok
+    size    25600:  894.437 ms  ok
+    size    51200:     2.678 s  over
+    size    38400:     1.799 s  over
+    size    32000:     1.234 s  over
+    size    28800:     1.042 s  over
+    size    27200:     1.007 s  over
+    size    26400:  967.257 ms  ok
+    size    26800:     1.071 s  over
+    size    26600:     1.054 s  over
+  => Karatsuba (pure): largest size 26400 (967.257 ms)
+
+  Karatsuba (cutoff 32)
+    size      100:   11.001 us  ok
+    size      200:   36.920 us  ok
+    size      400:  110.603 us  ok
+    size      800:  324.681 us  ok
+    size     1600:  987.892 us  ok
+    size     3200:    3.011 ms  ok
+    size     6400:    9.048 ms  ok
+    size    12800:   27.304 ms  ok
+    size    25600:   82.149 ms  ok
+    size    51200:  246.797 ms  ok
+    size   102400:  741.502 ms  ok
+    size   204800:     2.228 s  over
+    size   153600:     1.280 s  over
+    size   128000:     1.145 s  over
+    size   115200:  918.425 ms  ok
+    size   121600:     1.024 s  over
+    size   118400:  970.598 ms  ok
+    size   120000:  998.219 ms  ok
+    size   120800:     1.046 s  over
+  => Karatsuba (cutoff 32): largest size 120000 (998.219 ms)
+
+results written to results/limits_bigint.csv

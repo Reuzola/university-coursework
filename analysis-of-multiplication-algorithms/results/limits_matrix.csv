@@ -1,0 +1,6 @@
+algorithm,cutoff,budget_s,max_size,time_s
+Brute Force,0,2,1808,1.9124
+Divide & Conquer (pure),1,2,256,0.7898
+Strassen (pure),1,2,256,0.4286
+Divide & Conquer (cutoff 64),64,2,1984,1.9699
+Strassen (cutoff 64),64,2,2368,1.9840

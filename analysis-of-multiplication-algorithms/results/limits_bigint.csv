@@ -1,0 +1,4 @@
+algorithm,cutoff,budget_s,max_size,time_s
+Grade-School,0,1,19900,0.9805
+Karatsuba (pure),1,1,26400,0.9673
+Karatsuba (cutoff 32),32,1,120000,0.9982

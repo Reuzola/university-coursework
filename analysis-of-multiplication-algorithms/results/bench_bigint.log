@@ -1,0 +1,42 @@
+digits=      10 | Grade-School           | mean     125.0 ns | sd      0.2 ns | 5 pairs
+digits=      10 | Karatsuba (pure)       | mean     3.249 us | sd    404.0 ns | 5 pairs
+digits=      10 | Karatsuba (cutoff 32)  | mean     128.0 ns | sd      0.2 ns | 5 pairs
+digits=      20 | Grade-School           | mean     557.4 ns | sd      3.2 ns | 5 pairs
+digits=      20 | Karatsuba (pure)       | mean     9.676 us | sd    681.8 ns | 5 pairs
+digits=      20 | Karatsuba (cutoff 32)  | mean     557.6 ns | sd      0.7 ns | 5 pairs
+digits=      50 | Grade-School           | mean     4.966 us | sd     72.3 ns | 5 pairs
+digits=      50 | Karatsuba (pure)       | mean    42.102 us | sd    1.216 us | 5 pairs
+digits=      50 | Karatsuba (cutoff 32)  | mean     3.145 us | sd     43.7 ns | 5 pairs
+digits=     100 | Grade-School           | mean    22.425 us | sd     14.6 ns | 5 pairs
+digits=     100 | Karatsuba (pure)       | mean   133.676 us | sd    3.070 us | 5 pairs
+digits=     100 | Karatsuba (cutoff 32)  | mean    10.708 us | sd    229.7 ns | 5 pairs
+digits=     200 | Grade-School           | mean    97.572 us | sd     62.5 ns | 5 pairs
+digits=     200 | Karatsuba (pure)       | mean   417.775 us | sd    4.411 us | 5 pairs
+digits=     200 | Karatsuba (cutoff 32)  | mean    33.690 us | sd    383.2 ns | 5 pairs
+digits=     500 | Grade-School           | mean   626.671 us | sd    174.9 ns | 5 pairs
+digits=     500 | Karatsuba (pure)       | mean     1.744 ms | sd    8.583 us | 5 pairs
+digits=     500 | Karatsuba (cutoff 32)  | mean   171.994 us | sd    789.6 ns | 5 pairs
+digits=    1000 | Grade-School           | mean     2.570 ms | sd   17.299 us | 5 pairs
+digits=    1000 | Karatsuba (pure)       | mean     5.289 ms | sd   20.696 us | 5 pairs
+digits=    1000 | Karatsuba (cutoff 32)  | mean   533.778 us | sd    1.149 us | 5 pairs
+digits=    2000 | Grade-School           | mean    10.384 ms | sd    6.623 us | 5 pairs
+digits=    2000 | Karatsuba (pure)       | mean    15.574 ms | sd  231.648 us | 5 pairs
+digits=    2000 | Karatsuba (cutoff 32)  | mean     1.568 ms | sd    2.739 us | 5 pairs
+digits=    5000 | Grade-School           | mean    62.974 ms | sd   12.339 us | 5 pairs
+digits=    5000 | Karatsuba (pure)       | mean    71.498 ms | sd  648.283 us | 5 pairs
+digits=    5000 | Karatsuba (cutoff 32)  | mean     5.838 ms | sd    9.970 us | 5 pairs
+digits=   10000 | Grade-School           | mean   257.476 ms | sd  107.735 us | 5 pairs
+digits=   10000 | Karatsuba (pure)       | mean   216.940 ms | sd  460.471 us | 5 pairs
+digits=   10000 | Karatsuba (cutoff 32)  | mean    17.555 ms | sd    4.301 us | 5 pairs
+digits=   20000 | Grade-School           | mean      1.031 s | sd   12.954 ms | 5 pairs
+digits=   20000 | Karatsuba (pure)       | mean   645.694 ms | sd    6.381 ms | 5 pairs
+digits=   20000 | Karatsuba (cutoff 32)  | mean    52.745 ms | sd   32.850 us | 5 pairs
+digits=   50000 | Grade-School           | mean      6.428 s | sd   33.710 ms | 5 pairs
+        -> Grade-School exceeded 2 s, skipping larger sizes
+digits=   50000 | Karatsuba (pure)       | mean      2.652 s | sd   26.618 ms | 5 pairs
+        -> Karatsuba (pure) exceeded 2 s, skipping larger sizes
+digits=   50000 | Karatsuba (cutoff 32)  | mean   242.709 ms | sd    8.549 ms | 5 pairs
+digits=  100000 | Karatsuba (cutoff 32)  | mean   707.144 ms | sd   19.943 ms | 5 pairs
+digits=  200000 | Karatsuba (cutoff 32)  | mean      2.111 s | sd   19.335 ms | 5 pairs
+        -> Karatsuba (cutoff 32) exceeded 2 s, skipping larger sizes
+results written to results/bigint.csv

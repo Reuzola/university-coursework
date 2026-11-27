@@ -1,0 +1,33 @@
+Part A: 1024 x 1024 matrices
+  Brute Force        cutoff    0 | mean   292.234 ms | sd    3.833 ms
+  Divide & Conquer   cutoff    8 | mean   692.440 ms | sd    1.421 ms
+  Divide & Conquer   cutoff   16 | mean   427.340 ms | sd    1.310 ms
+  Divide & Conquer   cutoff   32 | mean   318.565 ms | sd    7.142 ms
+  Divide & Conquer   cutoff   64 | mean   281.549 ms | sd    1.453 ms
+  Divide & Conquer   cutoff  128 | mean   296.511 ms | sd    7.281 ms
+  Divide & Conquer   cutoff  256 | mean   271.501 ms | sd  946.262 us
+  Divide & Conquer   cutoff  512 | mean   292.243 ms | sd    2.275 ms
+  => best cutoff for Divide & Conquer: 256
+
+  Strassen           cutoff    8 | mean   367.156 ms | sd    4.300 ms
+  Strassen           cutoff   16 | mean   237.248 ms | sd    2.407 ms
+  Strassen           cutoff   32 | mean   179.049 ms | sd    1.032 ms
+  Strassen           cutoff   64 | mean   165.342 ms | sd  833.420 us
+  Strassen           cutoff  128 | mean   193.439 ms | sd    1.916 ms
+  Strassen           cutoff  256 | mean   214.337 ms | sd    2.269 ms
+  Strassen           cutoff  512 | mean   252.651 ms | sd    1.463 ms
+  => best cutoff for Strassen: 64
+
+Part B: 20000-digit numbers
+  Grade-School       cutoff    0 | mean      1.007 s | sd  766.600 us
+  Karatsuba          cutoff    2 | mean   278.237 ms | sd  125.799 us
+  Karatsuba          cutoff    4 | mean   151.944 ms | sd    4.226 ms
+  Karatsuba          cutoff    8 | mean    94.128 ms | sd  128.791 us
+  Karatsuba          cutoff   16 | mean    60.675 ms | sd   79.708 us
+  Karatsuba          cutoff   32 | mean    54.120 ms | sd    2.296 ms
+  Karatsuba          cutoff   64 | mean    68.932 ms | sd  122.924 us
+  Karatsuba          cutoff  128 | mean    96.075 ms | sd  142.162 us
+  Karatsuba          cutoff  256 | mean   131.192 ms | sd  133.798 us
+  Karatsuba          cutoff  512 | mean   177.165 ms | sd  304.694 us
+  => best cutoff for Karatsuba: 32
+results written to results/cutoff_matrix.csv and results/cutoff_bigint.csv
