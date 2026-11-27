@@ -16,3 +16,8 @@ pub const BIGINT_DIGITS: [usize; 16] = [
 
 /// Random pairs generated for every digit count.
 pub const BIGINT_PAIRS: usize = 5;
+
+/// Recursion cutoffs of the hybrid variants (chosen with `tune_cutoff`).
+pub const DC_CUTOFF: usize = 64;
+pub const STRASSEN_CUTOFF: usize = 64;
+pub const KARATSUBA_CUTOFF: usize = 32;

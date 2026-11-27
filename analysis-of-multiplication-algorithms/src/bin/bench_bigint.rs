@@ -1,43 +1,27 @@
 //! Part B benchmark: times both big-integer algorithms on every input file
 //! (several random pairs per digit count) and writes the results to a CSV file.
 //!
-//! Usage: cargo run --release --bin bench_bigint [-- --cutoff 32 --time-limit 2 --max-digits 1000000 --out results/bigint.csv]
+//! Usage: cargo run --release --bin bench_bigint [-- --time-limit 2 --max-digits 1000000 --out results/bigint.csv]
 //!
 //! An algorithm is dropped for larger sizes once its mean time exceeds
 //! `--time-limit` seconds.
 
+use mult_algos::algos;
 use mult_algos::bench::{self, Config, arg, fmt_ns};
-use mult_algos::bigint::{BigNum, grade_school, karatsuba};
+use mult_algos::bigint::BigNum;
 use mult_algos::inputs;
 use mult_algos::sizes::BIGINT_DIGITS;
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
-type MulFn = fn(&BigNum, &BigNum, usize) -> BigNum;
-
-struct Algo {
-    name: String,
-    cutoff: usize,
-    run: MulFn,
-    active: bool,
-}
-
 fn main() -> std::io::Result<()> {
-    let cutoff: usize = arg("--cutoff", 32);
     let time_limit: f64 = arg("--time-limit", 2.0);
     let max_digits: usize = arg("--max-digits", usize::MAX);
     let out: String = arg("--out", "results/bigint.csv".to_string());
 
-    let mut algos = [
-        algo("Grade-School", 0, |a, b, _| grade_school::multiply(a, b)),
-        algo("Karatsuba (pure)", 1, karatsuba::multiply),
-        algo(
-            &format!("Karatsuba (cutoff {cutoff})"),
-            cutoff,
-            karatsuba::multiply,
-        ),
-    ];
+    let algos = algos::bigint_algos();
+    let mut active = vec![true; algos.len()];
 
     if let Some(dir) = Path::new(&out).parent() {
         fs::create_dir_all(dir)?;
@@ -55,7 +39,7 @@ fn main() -> std::io::Result<()> {
         ..Config::default()
     };
     for &d in BIGINT_DIGITS.iter().filter(|&&d| d <= max_digits) {
-        if algos.iter().all(|a| !a.active) {
+        if !active.contains(&true) {
             break;
         }
         let path = inputs::bigint_path(d);
@@ -64,12 +48,12 @@ fn main() -> std::io::Result<()> {
         });
 
         let mut references: Vec<Option<BigNum>> = vec![None; pairs.len()];
-        for algo in algos.iter_mut().filter(|a| a.active) {
+        for (algo, active) in algos.iter().zip(active.iter_mut()).filter(|(_, on)| **on) {
             // One measurement per pair; the reported time is the average over pairs.
             let mut pair_means = Vec::with_capacity(pairs.len());
             let mut runs = 0;
             for ((x, y), reference) in pairs.iter().zip(references.iter_mut()) {
-                let (m, result) = bench::measure(&cfg, || (algo.run)(x, y, algo.cutoff));
+                let (m, result) = bench::measure(&cfg, || algo.multiply(x, y));
                 match reference {
                     None => *reference = Some(result),
                     Some(r) => assert_eq!(
@@ -105,7 +89,7 @@ fn main() -> std::io::Result<()> {
             csv.flush()?;
 
             if mean / 1e9 > time_limit {
-                algo.active = false;
+                *active = false;
                 println!(
                     "        -> {} exceeded {time_limit} s, skipping larger sizes",
                     algo.name
@@ -115,13 +99,4 @@ fn main() -> std::io::Result<()> {
     }
     println!("results written to {out}");
     Ok(())
-}
-
-fn algo(name: &str, cutoff: usize, run: MulFn) -> Algo {
-    Algo {
-        name: name.to_string(),
-        cutoff,
-        run,
-        active: true,
-    }
 }

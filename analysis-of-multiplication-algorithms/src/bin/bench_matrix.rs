@@ -1,49 +1,27 @@
 //! Part A benchmark: times every matrix algorithm on every input file and
 //! writes the results to a CSV file.
 //!
-//! Usage: cargo run --release --bin bench_matrix [-- --cutoff 64 --time-limit 3 --max-n 4096 --out results/matrix.csv]
+//! Usage: cargo run --release --bin bench_matrix [-- --time-limit 3 --max-n 4096 --out results/matrix.csv]
 //!
 //! An algorithm is dropped for larger sizes once its mean time exceeds
 //! `--time-limit` seconds, so the slow variants do not run for hours.
 
+use mult_algos::algos;
 use mult_algos::bench::{self, Config, arg, fmt_ns};
 use mult_algos::inputs;
-use mult_algos::matrix::{Matrix, brute_force, divide_conquer, strassen};
+use mult_algos::matrix::Matrix;
 use mult_algos::sizes::MATRIX_SIZES;
 use std::fs::{self, File};
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
-type MulFn = fn(&Matrix, &Matrix, usize) -> Matrix;
-
-struct Algo {
-    name: String,
-    cutoff: usize,
-    run: MulFn,
-    active: bool,
-}
-
 fn main() -> std::io::Result<()> {
-    let cutoff: usize = arg("--cutoff", 64);
     let time_limit: f64 = arg("--time-limit", 3.0);
     let max_n: usize = arg("--max-n", usize::MAX);
     let out: String = arg("--out", "results/matrix.csv".to_string());
 
-    let mut algos = [
-        algo("Brute Force", 0, |a, b, _| brute_force::multiply(a, b)),
-        algo("Divide & Conquer (pure)", 1, divide_conquer::multiply),
-        algo("Strassen (pure)", 1, strassen::multiply),
-        algo(
-            &format!("Divide & Conquer (cutoff {cutoff})"),
-            cutoff,
-            divide_conquer::multiply,
-        ),
-        algo(
-            &format!("Strassen (cutoff {cutoff})"),
-            cutoff,
-            strassen::multiply,
-        ),
-    ];
+    let algos = algos::matrix_algos();
+    let mut active = vec![true; algos.len()];
 
     if let Some(dir) = Path::new(&out).parent() {
         fs::create_dir_all(dir)?;
@@ -56,7 +34,7 @@ fn main() -> std::io::Result<()> {
 
     let cfg = Config::default();
     for &n in MATRIX_SIZES.iter().filter(|&&n| n <= max_n) {
-        if algos.iter().all(|a| !a.active) {
+        if !active.contains(&true) {
             break;
         }
         let path = inputs::matrix_path(n);
@@ -65,8 +43,8 @@ fn main() -> std::io::Result<()> {
         });
 
         let mut reference: Option<Matrix> = None;
-        for algo in algos.iter_mut().filter(|a| a.active) {
-            let (m, result) = bench::measure(&cfg, || (algo.run)(&a, &b, algo.cutoff));
+        for (algo, active) in algos.iter().zip(active.iter_mut()).filter(|(_, on)| **on) {
+            let (m, result) = bench::measure(&cfg, || algo.multiply(&a, &b));
 
             // Correctness check, outside the timed region.
             match &reference {
@@ -97,7 +75,7 @@ fn main() -> std::io::Result<()> {
             csv.flush()?;
 
             if m.mean_ns / 1e9 > time_limit {
-                algo.active = false;
+                *active = false;
                 println!(
                     "        -> {} exceeded {time_limit} s, skipping larger sizes",
                     algo.name
@@ -107,13 +85,4 @@ fn main() -> std::io::Result<()> {
     }
     println!("results written to {out}");
     Ok(())
-}
-
-fn algo(name: &str, cutoff: usize, run: MulFn) -> Algo {
-    Algo {
-        name: name.to_string(),
-        cutoff,
-        run,
-        active: true,
-    }
 }

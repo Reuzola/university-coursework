@@ -7,12 +7,35 @@
 
 use crate::bigint::BigNum;
 use crate::matrix::Matrix;
+use crate::rng::SplitMix64;
+use crate::sizes::SEED;
 use std::fs;
 use std::io::{self, BufWriter, Write};
 use std::path::{Path, PathBuf};
 
 pub const MATRIX_DIR: &str = "data/matrix";
 pub const BIGINT_DIR: &str = "data/bigint";
+
+/// The matrix pair for size `n`. Each size has its own seed, so adding a
+/// size never changes the others, and the same `n` always gives the same data.
+pub fn generate_matrix_pair(n: usize) -> (Matrix, Matrix) {
+    let mut rng = SplitMix64::new(SEED ^ (n as u64));
+    let a = Matrix::random(n, &mut rng);
+    let b = Matrix::random(n, &mut rng);
+    (a, b)
+}
+
+/// `k` random pairs of `digits`-digit numbers (deterministic per digit count).
+pub fn generate_bigint_pairs(digits: usize, k: usize) -> Vec<(BigNum, BigNum)> {
+    let mut rng = SplitMix64::new(SEED ^ ((digits as u64) << 32));
+    (0..k)
+        .map(|_| {
+            let x = BigNum::random(digits, &mut rng);
+            let y = BigNum::random(digits, &mut rng);
+            (x, y)
+        })
+        .collect()
+}
 
 pub fn matrix_path(n: usize) -> PathBuf {
     Path::new(MATRIX_DIR).join(format!("n{n}.txt"))
@@ -86,7 +109,6 @@ fn parse<T: std::str::FromStr>(token: Option<&str>, path: &Path) -> io::Result<T
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::rng::SplitMix64;
 
     #[test]
     fn matrix_file_round_trip() {
