@@ -1,0 +1,12 @@
+[package]
+name = "mult_algos"
+version = "0.1.0"
+edition = "2024"
+description = "CSE 311 empirical analysis of matrix and big-integer multiplication algorithms"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
