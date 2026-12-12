@@ -1,9 +1,10 @@
 # Academic Coursework Archive
 
-Welcome to my university coursework repository. This repository serves as a centralized archive
-for the assignments, lab exercises, and projects I have completed during my Computer Science Engineering studies.
+Assignments and projects from my Computer Science Engineering studies.
+Each project has its own `README.md` with the details.
 
-## Repository Structure
-This repository is organized by course and project. Inside each directory, you will find a specific `README.md` file which explains that project.
+## Projects
 
-## Short Descriptions
+- [Analysis of Multiplication Algorithms](analysis-of-multiplication-algorithms/README.md)
+- [Array Multipliers and Floating-Point Errors](array-multipliers-and-floating-point-errors/README.md)
+- [Online Shop Inventory Management System](java-oop-inventory-management-system/README.md)
