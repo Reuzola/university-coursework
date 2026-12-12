@@ -1,0 +1,23 @@
+$ ./q2
+
+1) Part (a)   2) Part (b)   0) Exit
+Choice: 2
+
+===== PART (b): A + B in 32-bit float =====
+Enter A: 10120351
+Enter B: 10120352
+
+  A = 10120351     exact in float: yes  exponent = 23
+  B = 10120352     exact in float: yes  exponent = 23
+  Alignment: the mantissa of the smaller number is shifted 0 place(s) right
+  Exact aligned addition in binary (done with integers):
+        A =  100110100110110010011111
+        B =  100110100110110010100000
+    A + B = 1001101001101100100111111
+      cut = 100110100110110010011111|1  <- 25 bits, float keeps 24
+  float result   A + B = 20240704   (0x4B9A6CA0)
+  correct result A + B = 20240703
+  RESULT: NOT CORRECT, error = 1 (no shift, but the sum got 1 bit longer: carry out)
+
+1) Part (a)   2) Part (b)   0) Exit
+Choice: 0

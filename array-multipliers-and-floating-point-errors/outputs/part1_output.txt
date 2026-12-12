@@ -1,0 +1,29 @@
+1) Correctness check of the array model
+  n =  4: 256 (all inputs) tests, 0 errors
+  n =  8: 65536 (all inputs) tests, 0 errors
+  n = 16: 100000 random tests, 0 errors
+  n = 24: 100000 random tests, 0 errors
+  n = 32: 100000 random tests, 0 errors
+
+2) My example: 20240702046 mod 256 = 94 -> A = 5, B = 14
+   partial products (row i = A AND b_i, shifted i places):
+   b0=0 :       0 0 0 0 
+   b1=1 :     0 1 0 1 
+   b2=1 :   0 1 0 1 
+   b3=1 : 0 1 0 1 
+   row 1:  [w3 HA s=1 c=0 t=2]  [w2 HA s=0 c=0 t=2]  [w1 HA s=1 c=0 t=2]
+   row 2:  [w4 FA s=1 c=0 t=3]  [w3 FA s=1 c=0 t=3]  [w2 FA s=1 c=0 t=3]
+   row 3:  [w5 FA s=1 c=0 t=4]  [w4 FA s=1 c=0 t=4]  [w3 FA s=0 c=1 t=4]
+   final:  [w6 FA s=1 c=0 t=7]  [w5 FA s=0 c=1 t=6]  [w4 HA s=0 c=1 t=5]
+   product bits p7..p0 = 01000110  = 70 (expected 70)
+   ready time of each bit p7..p0 = 7 7 6 5 4 3 2 1 
+
+3) Cost and delay (unit delay: AND = HA = FA = 1)
+     n |   AND |  HA |    FA | adders | array delay |  array rows | Wallace levels
+     4 |    16 |   4 |     8 |     12 |           7 |           3 |              2
+     8 |    64 |   8 |    48 |     56 |          15 |           7 |              4
+    16 |   256 |  16 |   224 |    240 |          31 |          15 |              6
+    24 |   576 |  24 |   528 |    552 |          47 |          23 |              7
+    32 |  1024 |  32 |   960 |    992 |          63 |          31 |              8
+    53 |  2809 |  53 |  2703 |   2756 |         105 |          52 |              9
+   (24 = float mantissa with hidden bit, 53 = double mantissa)

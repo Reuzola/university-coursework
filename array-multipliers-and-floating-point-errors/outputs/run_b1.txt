@@ -1,0 +1,19 @@
+
+1) Part (a)   2) Part (b)   0) Exit
+Choice: 
+===== PART (b): A + B in 32-bit float =====
+Enter A: Enter B: 
+  A = 46.375       exact in float: yes  exponent = 5
+  B = 20.25        exact in float: yes  exponent = 4
+  Alignment: the mantissa of the smaller number is shifted 1 place(s) right
+  Exact aligned addition in binary (done with integers):
+        A =  101110.011
+        B =   10100.010
+    A + B = 1000010.101
+  The sum has only 10 significant bits, so it fits in 24 bits.
+  float result   A + B = 66.625   (0x42854000)
+  correct result A + B = 66.625
+  RESULT: CORRECT (all bits of the sum fit in the 24-bit mantissa)
+
+1) Part (a)   2) Part (b)   0) Exit
+Choice: 

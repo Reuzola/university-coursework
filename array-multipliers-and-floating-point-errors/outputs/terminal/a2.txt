@@ -1,0 +1,27 @@
+$ ./q2
+
+1) Part (a)   2) Part (b)   0) Exit
+Choice: 1
+
+===== PART (a): exact and not exact numbers =====
+Enter the first number : 46.375
+Enter the second number: 20.24
+
+  You typed       : 46.375
+  True binary     : 101110.011
+                    -> the binary fraction ends after 3 bit(s)
+  Stored as float : 46.375
+  Hex = binary    : 0x42398000 = 0 10000100 01110011000000000000000
+  Fields          : sign = 0, exponent = 84 (132 - 127 = 5), mantissa = 398000
+  RESULT          : EXACT (finite binary value, fits in 1 hidden + 23 mantissa bits)
+
+  You typed       : 20.24
+  True binary     : 10100.0011110101110000101000111101011100001010...
+                    -> never ends: after 0 bit(s) a 20-bit block repeats: 00111101011100001010
+  Stored as float : 20.2399997711181640625
+  Hex = binary    : 0x41A1EB85 = 0 10000011 01000011110101110000101
+  Fields          : sign = 0, exponent = 83 (131 - 127 = 4), mantissa = 21eb85
+  RESULT          : NOT EXACT (fraction never ends, rounded to 23 mantissa bits), error = -2.289e-07
+
+1) Part (a)   2) Part (b)   0) Exit
+Choice: 0

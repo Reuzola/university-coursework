@@ -1,0 +1,23 @@
+
+1) Part (a)   2) Part (b)   0) Exit
+Choice: 
+===== PART (a): exact and not exact numbers =====
+Enter the first number : Enter the second number: 
+  You typed       : 16777216
+  True binary     : 1000000000000000000000000.0
+                    -> the binary fraction ends after 0 bit(s)
+  Stored as float : 16777216
+  Hex = binary    : 0x4B800000 = 0 10010111 00000000000000000000000
+  Fields          : sign = 0, exponent = 97 (151 - 127 = 24), mantissa = 0
+  RESULT          : EXACT (finite binary value, fits in 1 hidden + 23 mantissa bits)
+
+  You typed       : 16777217
+  True binary     : 1000000000000000000000001.0
+                    -> the binary fraction ends after 0 bit(s)
+  Stored as float : 16777216
+  Hex = binary    : 0x4B800000 = 0 10010111 00000000000000000000000
+  Fields          : sign = 0, exponent = 97 (151 - 127 = 24), mantissa = 0
+  RESULT          : NOT EXACT (needs more than 24 significant bits), error = -1.000e+00
+
+1) Part (a)   2) Part (b)   0) Exit
+Choice: 
